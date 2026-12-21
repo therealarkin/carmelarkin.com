@@ -20,68 +20,61 @@ const visitedPins = [
   { name: "Utah", lat: 39.3210, lng: -111.0937 },
 ];
 
+// Gold pins — favorites. To add a photo, put it in img/ and add a line like:
+//   photo: "img/mt-hamilton.jpg",
 const favoritePins = [
   {
     name: "Mt. Hamilton, CA",
     lat: 37.3414,
     lng: -121.6426,
-    photo: "img/placeholder-mt-hamilton.jpg",
     memory: "<!-- TODO: Carmel to fill in -->An incredible view from the top.",
   },
   {
     name: "Legoland, CA",
     lat: 33.1264,
     lng: -117.3112,
-    photo: "img/placeholder-legoland.jpg",
     memory: "<!-- TODO: Carmel to fill in -->Building things in real life.",
   },
   {
     name: "Emerald Bay, Lake Tahoe",
     lat: 38.9533,
     lng: -120.1097,
-    photo: "img/placeholder-emerald-bay.jpg",
     memory: "<!-- TODO: Carmel to fill in -->The water was so clear.",
   },
   {
     name: "Puerto Vallarta, Mexico",
     lat: 20.6534,
     lng: -105.2253,
-    photo: "img/placeholder-puerto-vallarta.jpg",
     memory: "<!-- TODO: Carmel to fill in -->Best tacos ever.",
   },
   {
     name: "Angel Island, CA",
     lat: 37.8625,
     lng: -122.4325,
-    photo: "img/placeholder-angel-island.jpg",
     memory: "<!-- TODO: Carmel to fill in -->Hiking with amazing views of SF.",
   },
   {
     name: "Haifa, Israel",
     lat: 32.7940,
     lng: 34.9896,
-    photo: "img/placeholder-haifa.jpg",
     memory: "<!-- TODO: Carmel to fill in -->The Baha'i Gardens were beautiful.",
   },
   {
     name: "Mob Museum, Las Vegas",
     lat: 36.1728,
     lng: -115.1412,
-    photo: "img/placeholder-mob-museum.jpg",
     memory: "<!-- TODO: Carmel to fill in -->So many crazy stories.",
   },
   {
     name: "Computer History Museum, Mountain View",
     lat: 37.4143,
     lng: -122.0777,
-    photo: "img/placeholder-chm.jpg",
     memory: "<!-- TODO: Carmel to fill in -->Old computers are huge.",
   },
   {
     name: "California's Great America, Santa Clara",
     lat: 37.3975,
     lng: -121.9748,
-    photo: "img/placeholder-great-america.jpg",
     memory: "<!-- TODO: Carmel to fill in -->The roller coasters were awesome.",
   },
 ];

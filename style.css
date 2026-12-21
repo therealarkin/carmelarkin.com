@@ -759,10 +759,20 @@ p {
 
   .countdown-row { flex-direction: column; gap: 1rem; }
 
+  /* Shorter map on phones: the whole world fits the width, so less empty ocean */
+  #map { height: 320px; }
+
   .dog-gallery { flex-wrap: wrap; }
 }
 
-/* Darken OpenStreetMap tiles to match the dark theme */
-.dark-tiles {
+/* Darken OpenStreetMap tiles to match the dark theme.
+   Filter each tile (not the whole layer) so no lines show between
+   tiles at in-between zoom levels. */
+.dark-tiles img.leaflet-tile {
   filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.6);
+}
+
+/* Dark ocean color behind the tiles (Leaflet's default is light gray) */
+#map.leaflet-container {
+  background: #25383e;
 }

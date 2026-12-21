@@ -12,7 +12,7 @@ Carmel's personal website.
 ### Add map pins
 Edit `pins.js`:
 - **Visited places:** Add to the `visitedPins` array
-- **Favorite places:** Add to `favoritePins` (includes photo + memory)
+- **Favorite places:** Add to `favoritePins` (includes a memory, and an optional `photo: "img/your-photo.jpg"`)
 - **Want to visit:** Add to `wantToVisitPins`
 
 Each pin needs: `{ name: "Place Name", lat: 37.0, lng: -122.0 }`

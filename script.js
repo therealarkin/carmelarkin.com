@@ -10,7 +10,6 @@ const taglines = [
   "Runner in training.",
   "Dog sitter.",
   "Hiker.",
-  "Future bar mitzvah.",
   "Speaks English and Hebrew.",
 ];
 
@@ -64,27 +63,6 @@ function initCountdowns() {
   });
 }
 
-// ---- Bar Mitzvah Countdown ----
-function initBMCountdown() {
-  const el = document.getElementById("bm-countdown");
-  if (!el) return;
-
-  const bmDate = new Date("2026-06-20T10:00:00").getTime();
-
-  function update() {
-    const diff = bmDate - Date.now();
-    if (diff <= 0) {
-      el.innerHTML = "Mazel Tov!";
-      return;
-    }
-    const days = Math.floor(diff / 86400000);
-    el.innerHTML = `${days}<span class="unit"> days</span>`;
-  }
-
-  update();
-  setInterval(update, 60000);
-}
-
 // ---- Interactive Map ----
 function initMap() {
   const mapEl = document.getElementById("map");
@@ -93,9 +71,13 @@ function initMap() {
   const map = L.map("map", {
     center: [30, 10],
     zoom: 2,
+    zoomSnap: 0.25, // lets fitBounds pick an in-between zoom so every pin fits
     scrollWheelZoom: false,
     zoomControl: true,
   });
+
+  // Every pin's position, used to frame the map so nothing starts off-screen
+  const allPinLatLngs = [];
 
   // Dark tile layer (OpenStreetMap tiles, darkened via CSS filter on .dark-tiles)
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -115,6 +97,7 @@ function initMap() {
 
   if (typeof visitedPins !== "undefined") {
     visitedPins.forEach((pin) => {
+      allPinLatLngs.push([pin.lat, pin.lng]);
       L.marker([pin.lat, pin.lng], { icon: greenIcon })
         .addTo(map)
         .bindPopup(`<strong>${pin.name}</strong>`);
@@ -131,9 +114,14 @@ function initMap() {
 
   if (typeof favoritePins !== "undefined") {
     favoritePins.forEach((pin) => {
+      allPinLatLngs.push([pin.lat, pin.lng]);
+      // Photo is optional: only show one if the pin has a photo set
+      const photo = pin.photo
+        ? `<img src="${pin.photo}" alt="${pin.name}" onerror="this.style.display='none'">`
+        : "";
       const popup = `
         <div class="popup-card" style="width:200px;">
-          <img src="${pin.photo}" alt="${pin.name}" onerror="this.style.display='none'">
+          ${photo}
           <h3>${pin.name}</h3>
           <p>${pin.memory.replace(/<!--.*?-->/g, "")}</p>
         </div>
@@ -154,10 +142,22 @@ function initMap() {
 
   if (typeof wantToVisitPins !== "undefined") {
     wantToVisitPins.forEach((pin) => {
+      allPinLatLngs.push([pin.lat, pin.lng]);
       L.marker([pin.lat, pin.lng], { icon: redIcon })
         .addTo(map)
         .bindPopup(`<strong>${pin.name}</strong><br><em>Want to visit!</em>`);
     });
+  }
+
+  // Hide the "Want to Visit" legend entry until there are red pins to show
+  const wantLegend = document.querySelector(".legend-want");
+  if (wantLegend && (typeof wantToVisitPins === "undefined" || wantToVisitPins.length === 0)) {
+    wantLegend.style.display = "none";
+  }
+
+  // Frame the map around all the pins
+  if (allPinLatLngs.length > 0) {
+    map.fitBounds(allPinLatLngs, { padding: [30, 30], maxZoom: 6 });
   }
 }
 
@@ -188,7 +188,6 @@ function initNavHighlight() {
 document.addEventListener("DOMContentLoaded", () => {
   initTagline();
   initCountdowns();
-  initBMCountdown();
   initMap();
   initNavHighlight();
 });

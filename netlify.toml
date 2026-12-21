@@ -8,7 +8,7 @@
   status = 301
   force = true
 
-# Retired /bar-mitzvah/ subpage → homepage bar mitzvah section (with Evite RSVPs)
+# Retired /bar-mitzvah/ subpage → homepage bar mitzvah section
 [[redirects]]
   from = "/bar-mitzvah/*"
   to = "/#barmitzvah"
